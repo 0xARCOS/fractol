@@ -13,8 +13,11 @@
 #include "fract-ol.h"
 #include "mlx.h"
 
-int	handle_key(int keycode, t_data *data)
+int	handle_key(int keycode, void *param)
 {
+	t_data	*data;
+
+	data = (t_data *)param;
 	if (keycode == ESC)
 	{
 		mlx_destroy_image(data->mlx_ptr, data->img_ptr);

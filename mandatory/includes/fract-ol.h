@@ -70,7 +70,7 @@ void		handle_movement(int keycode, t_data *data);
 void		handle_zoom(int keycode, t_data *data);
 void		apply_color_change(int keycode, t_data *data);
 void		handle_lorenz_keys(int keycode, t_data *data);
-int			handle_key(int keycode, t_data *data);
+int			handle_key(int keycode, void *param);
 
 void		put_pixel_to_image(t_data *data, int x, int y, int color);
 void		render_fractal(t_data *data);
