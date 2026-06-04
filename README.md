@@ -40,9 +40,13 @@ cd fractol
 
 ### 2. Clonar MiniLibX (obligatorio)
 
-MiniLibX debe estar en el directorio **padre** de `mandatory/`, es decir dentro de `fractol/`:
+MiniLibX debe quedar en `fractol/minilibx-linux`, **no dentro de `mandatory/`**.
+Ejecuta esto desde la raíz del repositorio (donde está este README):
 
 ```bash
+# Asegúrate de estar en fractol/, no en mandatory/
+pwd   # debe mostrar .../fractol
+
 git clone https://github.com/42Paris/minilibx-linux.git minilibx-linux
 ```
 
