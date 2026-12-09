@@ -1,6 +1,12 @@
 # Fract-ol — 42 Madrid
 
-Visualizador interactivo de fractales desarrollado con **MiniLibX** para el cursus de la escuela 42.
+Visualizador interactivo de fractales desarrollado con **MiniLibX** para el cursus de la escuela 42, con una
+versión web 3D (WebGL) como extensión.
+
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![WebGL](https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white)
+![42](https://img.shields.io/badge/42-000000?style=for-the-badge&logo=42&logoColor=white)
 
 ---
 
@@ -136,8 +142,16 @@ fractol/
 │   │   └── lorenz.c            # Atractor de Lorenz
 │   └── exercises/              # Ejercicios de aprendizaje con MiniLibX
 ├── docs/
+│   ├── INSTALL.md
 │   └── MiniLibX_GuiaCompleta.md
-└── img/                        # Capturas de pantalla
+├── img/                        # Capturas de pantalla
+└── web/
+    ├── README.md
+    └── mobile-fractal-3d/      # Versión web 3D (PWA)
+        ├── public/             # index.html, app-lite.js, style.css, sw.js, manifest.json
+        ├── test/test.js        # Comprobaciones de estructura y configuración
+        ├── package.json
+        └── netlify.toml
 ```
 
 ---
@@ -164,6 +178,29 @@ fractol/
 
 ---
 
+## Versión web: Fractal Dimension
+
+En `web/mobile-fractal-3d/` hay una aplicación web estática que renderiza fractales 3D en tiempo real con
+WebGL y shaders GLSL, sin dependencias (`public/app-lite.js`). Está pensada para móvil y funciona como PWA
+(manifest y service worker).
+
+- 11 fractales: Mandelbulb, Mandelbrot 3D, Julia 3D, Sierpinski, Menger, octaedro, Mandelbox, Apollonian,
+  Kleinian, nudo toroidal y un modo psicodélico.
+- 6 paletas de color (Rainbow, Galaxy, Fire, Ocean, Neon, Sunset).
+- Rotación con arrastre táctil o de ratón, zoom con la rueda, rotación automática, control de velocidad,
+  pantalla completa y contador de FPS.
+
+```bash
+cd web/mobile-fractal-3d
+npm run dev     # sirve public/ en http://localhost:8080 (usa python3 -m http.server)
+npm test        # node test/test.js (dos comprobaciones aún esperan Three.js)
+```
+
+`web/netlify.toml` y `web/mobile-fractal-3d/netlify.toml` están preparados para desplegar `public/` en Netlify
+sin paso de compilación.
+
+---
+
 ## Ejercicios de aprendizaje con MiniLibX
 
 | Nº | Archivo | Descripción |
@@ -179,4 +216,6 @@ fractol/
 
 ---
 
-Desarrollado por [0xARCOS](https://profile.intra.42.fr/users/aarcos) — 42 Madrid
+## Autor
+
+Ariel Arcos — [@0xARCOS](https://github.com/0xARCOS) · [perfil de la intra](https://profile.intra.42.fr/users/aarcos) — 42 Madrid

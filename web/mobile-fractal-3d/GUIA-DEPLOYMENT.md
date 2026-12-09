@@ -49,9 +49,9 @@ https://random-name-123456.netlify.app
 
 **Paso 7:** Configura el build:
 ```
-Branch to deploy: claude/fractal-3d-mobile-app-01RuUiySZ5Bk9p4xmnySrD4C
-Base directory: mobile-fractal-3d
-Publish directory: mobile-fractal-3d/public
+Branch to deploy: main
+Base directory: web/mobile-fractal-3d
+Publish directory: web/mobile-fractal-3d/public
 Build command: (dejar vacío)
 ```
 
