@@ -14,7 +14,6 @@
 # define FRACTOL_H
 
 # include "../minilibx-linux/mlx.h"
-# include "fractal_soul.h"
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -69,8 +68,11 @@ int			init(t_data *data);
 void		handle_movement(int keycode, t_data *data);
 void		handle_zoom(int keycode, t_data *data);
 void		apply_color_change(int keycode, t_data *data);
+void		handle_reset(int keycode, t_data *data);
 void		handle_lorenz_keys(int keycode, t_data *data);
 int			handle_key(int keycode, t_data *data);
+int			handle_mouse(int button, int x, int y, t_data *data);
+int			handle_close(t_data *data);
 
 void		put_pixel_to_image(t_data *data, int x, int y, int color);
 void		render_fractal(t_data *data);
