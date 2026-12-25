@@ -78,6 +78,8 @@ int	main(int argc, char **argv)
 	}
 	render_fractal(&data);
 	mlx_key_hook(data.win_ptr, handle_key, &data);
+	mlx_mouse_hook(data.win_ptr, handle_mouse, &data);
+	mlx_hook(data.win_ptr, 17, 0, handle_close, &data);
 	mlx_loop(data.mlx_ptr);
 	return (0);
 }

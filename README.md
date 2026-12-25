@@ -10,6 +10,28 @@ versión web 3D (WebGL) como extensión.
 
 ---
 
+## Míralo funcionando
+
+`docs/index.html` es una página interactiva que se abre con doble clic, sin instalar nada:
+
+1. **Un redondeo:** dos números casi iguales y el momento en que sus caminos se separan.
+2. **La mariposa:** el atractor de Lorenz, que se puede girar y modificar.
+3. **Mandelbrot:** zoom al borde, con el aumento a la vista.
+4. **Julia:** se arrastra un número y cambia todo el dibujo.
+
+Los cálculos y los colores son los de `mandatory/src`, compilados a WebAssembly. La prueba compara cada píxel de
+las tres ventanas con lo que dibuja el programa en C.
+
+```bash
+node showcase/build.mjs   # genera docs/index.html (necesita clang y lld)
+node showcase/test.mjs    # compara los píxeles (necesita también cc)
+```
+
+La rama `linkedin` es solo para presentar el proyecto. La página y la carpeta `showcase/` están hechas con ayuda de
+IA y no forman parte de lo entregado en 42. El código en C de esta rama es el de la versión con Lorenz como bonus.
+
+---
+
 ## Fractales soportados
 
 | Fractal | Descripción |
