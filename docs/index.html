@@ -140,7 +140,7 @@ $("#seek").oninput=e=>{S.playing=false;S.c=null;S.t=+e.target.value};
 $("#side").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){S[k]=+e.target.value;S.t=LEN[1]}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=LEN[S.step],d=b.dataset;
   if(d.go)go(+d.go);else if(d.gap){S.gap=+d.gap;pair();S.t=Math.max(0,split-500);S.playing=!calm;if(calm)S.t=split+200;panel();$(`[data-gap="${S.gap}"]`).focus({preventScroll:true})}
-  else if(d.turn){S.to=+d.turn;if(calm){S.pitch=S.to*Math.PI/2;S.yaw=0}}
+  else if(d.turn){S.to=+d.turn;if(calm){S.pitch=S.to*Math.PI/2;S.yaw=-.45*S.to}}
   else if(b.id==="one"){S.playing=false;S.c=null;S.t=Math.min(n,S.t+[100,600,1,.1][S.step])}else if(b.id==="play"){if(S.t>=n){S.t=0;S.playing=true}else S.playing=!S.playing;if(S.playing)S.c=null}});
 c.addEventListener("pointerdown",e=>{S.drag=[e.offsetX,e.offsetY];c.setPointerCapture(e.pointerId);if(S.step===3){S.playing=false;pick(e)}});
 const pick=e=>{S.c=[(e.offsetX/W-.5)*2.4,(e.offsetY/H-.5)*2.4]};
@@ -149,7 +149,7 @@ c.addEventListener("pointerup",e=>{if(S.step===2&&S.drag){const z=1.2**S.t,u=ez(
 c.addEventListener("pointercancel",()=>{S.drag=null;pic=""});
 function frame(dt){
   const n=LEN[S.step];if(S.playing)S.t=S.step===3?(S.t+dt*RATE[3])%n:Math.min(n,S.t+dt*RATE[S.step]);
-  if(S.step===1){if(S.to==="wait"&&S.t>7000)S.to=1;if(typeof S.to==="number"){S.pitch+=(S.to*Math.PI/2-S.pitch)*Math.min(1,dt*2);S.yaw+=(0-S.yaw)*Math.min(1,dt*2)}}
+  if(S.step===1){if(S.to==="wait"&&S.t>7000)S.to=1;if(typeof S.to==="number"){S.pitch+=(S.to*Math.PI/2-S.pitch)*Math.min(1,dt*2);S.yaw+=(-.45*S.to-S.yaw)*Math.min(1,dt*2)}}
   if(S.step===2&&S.t>=n)S.playing=false;
   fit();if(W>10&&H>10)[rounding,butterfly,()=>fractal(0),()=>fractal(1)][S.step]();panel();
   $("#seek").max=n;$("#seek").value=S.t;$("#play").textContent=S.t>=n?"Repetir":S.playing?"Pausar":"Seguir";
